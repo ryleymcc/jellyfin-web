@@ -9,3 +9,25 @@
     font-size: 2em;
     align-self: flex-end;
 }
+
+.searchFieldsOptions {
+    max-width: 60em;
+    margin: 0.75em auto 0;
+}
+
+.searchTorrentToggle {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.searchTorrentToggle input {
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0 0.65em 0 0;
+}
+
+.searchFieldsOptionDescription {
+    margin-top: 0.35em;
+}

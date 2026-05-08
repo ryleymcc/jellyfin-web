@@ -10,12 +10,16 @@ import './searchfields.scss';
 
 interface SearchFieldsProps {
     query: string,
-    onSearch?: (query: string) => void
+    onSearch?: (query: string) => void,
+    includeTorrentSearch?: boolean,
+    onIncludeTorrentSearchChange?: (enabled: boolean) => void
 }
 
 const SearchFields: FC<SearchFieldsProps> = ({
     onSearch = () => { /* no-op */ },
-    query
+    query,
+    includeTorrentSearch = false,
+    onIncludeTorrentSearchChange = () => { /* no-op */ }
 }) => {
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -33,6 +37,10 @@ const SearchFields: FC<SearchFieldsProps> = ({
     const onChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
         onSearch(e.target.value);
     }, [ onSearch ]);
+
+    const onTorrentSearchChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+        onIncludeTorrentSearchChange(e.target.checked);
+    }, [ onIncludeTorrentSearchChange ]);
 
     return (
         <div className='padded-left padded-right searchFields'>
@@ -56,6 +64,19 @@ const SearchFields: FC<SearchFieldsProps> = ({
                         value={query}
                         onChange={onChange}
                     />
+                </div>
+            </div>
+            <div className='searchFieldsOptions'>
+                <label className='searchTorrentToggle'>
+                    <input
+                        type='checkbox'
+                        checked={includeTorrentSearch}
+                        onChange={onTorrentSearchChange}
+                    />
+                    <span>{globalize.translate('SearchTorrents')}</span>
+                </label>
+                <div className='fieldDescription searchFieldsOptionDescription'>
+                    {globalize.translate('SearchTorrentsHelp')}
                 </div>
             </div>
             {layoutManager.tv && !browser.tv

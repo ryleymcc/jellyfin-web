@@ -6,6 +6,13 @@ import { appRouter } from 'components/router/appRouter';
 import globalize from 'lib/globalize';
 import imageHelper from 'utils/image';
 
+const DOWNLOAD_CONTENT_PLUGIN_PAGE_NAME = 'DownloadContent';
+const DOWNLOAD_CONTENT_PLUGIN_LABEL = 'Download Content';
+const DOWNLOAD_CONTENT_PLUGIN_ICON = 'download';
+const getDownloadContentPluginHref = () => (
+    '#/configurationpage?name=' + encodeURIComponent(DOWNLOAD_CONTENT_PLUGIN_PAGE_NAME)
+);
+
 function getLibraryButtonsHtml(items: BaseItemDto[]) {
     let html = '';
 
@@ -20,6 +27,8 @@ function getLibraryButtonsHtml(items: BaseItemDto[]) {
         const icon = imageHelper.getLibraryIcon(item.CollectionType);
         html += '<a is="emby-linkbutton" href="' + appRouter.getRouteUrl(item) + '" class="raised homeLibraryButton"><span class="material-icons homeLibraryIcon ' + icon + '" aria-hidden="true"></span><span class="homeLibraryText">' + escapeHtml(item.Name) + '</span></a>';
     }
+
+    html += '<a is="emby-linkbutton" href="' + getDownloadContentPluginHref() + '" class="raised homeLibraryButton"><span class="material-icons homeLibraryIcon ' + DOWNLOAD_CONTENT_PLUGIN_ICON + '" aria-hidden="true"></span><span class="homeLibraryText">' + DOWNLOAD_CONTENT_PLUGIN_LABEL + '</span></a>';
 
     html += '</div>';
     html += '</div>';

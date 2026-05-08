@@ -1,0 +1,160 @@
+.tmdbSearchSection {
+    margin-bottom: 2em;
+}
+
+.tmdbSearchEntry {
+    overflow: hidden;
+}
+
+.tmdbSearchItem {
+    align-items: stretch;
+    padding: 0;
+}
+
+.tmdbSearchPrimaryAction {
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tmdbSearchActions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0.75em 0.75em 0.75em 0;
+}
+
+.tmdbSearchActions .emby-button {
+    white-space: nowrap;
+}
+
+.tmdbSearchPoster {
+    width: 4.5em;
+    min-width: 4.5em;
+    height: 6.75em;
+    object-fit: cover;
+    margin: 0.75em 0 0.75em 0.75em;
+    border-radius: 0.2em;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tmdbSearchPoster-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tmdbSearchPosterIcon {
+    font-size: 2em;
+    opacity: 0.6;
+}
+
+.tmdbSearchOverview {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tmdbSearchState {
+    cursor: default;
+}
+
+.tmdbSeriesBrowser {
+    padding: 0 0.75em 0.85em 5.75em;
+}
+
+.tmdbSeriesHelp {
+    margin-bottom: 0.5em;
+}
+
+.tmdbSeriesState,
+.tmdbEpisodeState {
+    padding: 0.25em 0;
+}
+
+.tmdbSeasonEntry {
+    margin-bottom: 0.25em;
+}
+
+.tmdbSeasonRow {
+    display: flex;
+    align-items: center;
+}
+
+.tmdbSeasonSearchButton,
+.tmdbEpisodeButton,
+.tmdbSeasonExpandButton {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.tmdbSeasonSearchButton {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5em 0;
+    text-align: left;
+}
+
+.tmdbSeasonText {
+    display: flex;
+    flex-direction: column;
+}
+
+.tmdbSeasonMeta {
+    padding-top: 0.1em;
+}
+
+.tmdbSeasonExpandButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35em;
+    margin-left: 0.5em;
+    flex-shrink: 0;
+}
+
+.tmdbEpisodesList {
+    padding: 0 0 0.5em 1em;
+}
+
+.tmdbEpisodeButton {
+    width: 100%;
+    padding: 0.35em 0;
+    text-align: left;
+}
+
+@media all and (max-width: 50em) {
+    .tmdbSearchPoster {
+        width: 3.8em;
+        min-width: 3.8em;
+        height: 5.7em;
+    }
+
+    .tmdbSearchItem {
+        flex-direction: column;
+    }
+
+    .tmdbSearchActions {
+        padding: 0 0.75em 0.85em;
+        justify-content: flex-start;
+    }
+
+    .tmdbSeriesBrowser {
+        padding-left: 0.75em;
+    }
+}

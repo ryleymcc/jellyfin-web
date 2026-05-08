@@ -1,0 +1,45 @@
+.torrentSearchSection {
+    margin-bottom: 2em;
+}
+
+.torrentSearchItem {
+    align-items: stretch;
+}
+
+.torrentSearchState {
+    cursor: default;
+}
+
+.torrentSearchMeta {
+    white-space: normal;
+}
+
+.torrentSearchActions {
+    display: flex;
+    align-items: center;
+    padding: 0.75em 0.75em 0.75em 0;
+    flex-shrink: 0;
+}
+
+.torrentSearchActions > * {
+    margin-right: 0.75em;
+}
+
+.torrentSearchActions > *:last-child {
+    margin-right: 0;
+}
+
+.torrentSearchActions .emby-button {
+    white-space: nowrap;
+}
+
+@media all and (max-width: 50em) {
+    .torrentSearchItem {
+        flex-direction: column;
+    }
+
+    .torrentSearchActions {
+        padding: 0 0.75em 0.85em;
+        justify-content: flex-start;
+    }
+}

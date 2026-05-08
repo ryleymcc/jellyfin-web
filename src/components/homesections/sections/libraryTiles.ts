@@ -7,6 +7,13 @@ import { getBackdropShape } from 'utils/card';
 
 import type { SectionOptions } from './section';
 
+const DOWNLOAD_CONTENT_PLUGIN_PAGE_NAME = 'DownloadContent';
+const DOWNLOAD_CONTENT_PLUGIN_LABEL = 'Download Content';
+const DOWNLOAD_CONTENT_PLUGIN_ICON = 'download';
+const getDownloadContentPluginHref = () => (
+    '#/configurationpage?name=' + encodeURIComponent(DOWNLOAD_CONTENT_PLUGIN_PAGE_NAME)
+);
+
 export function loadLibraryTiles(
     elem: HTMLElement,
     userViews: BaseItemDto[],
@@ -38,6 +45,9 @@ export function loadLibraryTiles(
         if (enableOverflow) {
             html += '</div>';
         }
+        html += '</div>';
+        html += '<div class="padded-left padded-right focuscontainer-x homeLibraryPluginRow">';
+        html += '<a is="emby-linkbutton" href="' + getDownloadContentPluginHref() + '" class="raised homeLibraryButton"><span class="material-icons homeLibraryIcon ' + DOWNLOAD_CONTENT_PLUGIN_ICON + '" aria-hidden="true"></span><span class="homeLibraryText">' + DOWNLOAD_CONTENT_PLUGIN_LABEL + '</span></a>';
         html += '</div>';
     }
 
